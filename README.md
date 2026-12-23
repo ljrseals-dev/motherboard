@@ -174,3 +174,14 @@ Status: **PROPOSED** reference implementation — compiles and runs in façade m
 ## License
 
 See parent repository license. Concept images carry the mandatory AI-generated disclaimer.
+
+---
+
+## CPU research package
+
+[`software/jowiphon-cpu/`](software/jowiphon-cpu/) — host-simulated **RV32I-lite + math core** inspired by:
+
+- [itsjslee/sky130-math-core](https://github.com/itsjslee/sky130-math-core) (memory map, ALU/CORDIC command interface)
+- [ljrseals-dev/CPU](https://github.com/ljrseals-dev/CPU) (step/fault execution style)
+
+**Simulation only** — not SKY130 silicon and not a full ISA emulator.
