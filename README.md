@@ -142,6 +142,35 @@ This package is a **forward-looking design specification** derived from the evid
 
 ---
 
+
+
+---
+
+## Software: LLVM Agentic Operating System
+
+Companion software lives under [`software/agentic-os/`](software/agentic-os/).
+
+| Layer | Language | Role |
+|-------|----------|------|
+| Kernel ABI & boot glue | **C** | Resource ownership, capabilities, IPC stubs |
+| Agent runtime | **C++23** | Agents, arenas, channels, cooperative scheduling |
+| LLVM service | **C++23** | Compilation façade / IR cache (optional full LLVM) |
+| System agents | **C++23** | Orchestrator, compile agent examples |
+
+**Contrast:** The kernel remains a classical resource kernel. Agentic behaviour and LLVM-native execution live *above* it in the runtime. The same stack targets the Jowiphon motherboard and laptop form-factors (policy differs: throughput vs. power).
+
+Build (host development):
+
+```bash
+cd software/agentic-os
+cmake -S . -B build -DCMAKE_CXX_STANDARD=23
+cmake --build build
+ctest --test-dir build
+./build/jow_demo
+```
+
+Status: **PROPOSED** reference implementation — compiles and runs in façade mode; not a production OS.
+
 ## License
 
 See parent repository license. Concept images carry the mandatory AI-generated disclaimer.
