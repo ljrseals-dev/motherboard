@@ -1,0 +1,147 @@
+# Jowiphon Motherboard (JOWIPHON-MB-01)
+
+**Project:** Jowiphon  
+**Evidence repository:** [ljrseals-dev/verbose-octo-rotary-phone](https://github.com/ljrseals-dev/verbose-octo-rotary-phone)  
+**Engineering reference:** AST2500-A30X motherboard investigation  
+**Document type:** Preliminary motherboard design and manufacturing work instruction  
+**Status:** Architecture proposal — component selection and electrical design require verification  
+**Target workload:** LLVM-based agentic operating system (compilation, code agents, inference orchestration)
+
+---
+
+## Engineering objective
+
+Develop a documented motherboard architecture and reproducible engineering process covering:
+
+1. System architecture and component selection  
+2. Electrical power distribution and regulation  
+3. PCB stack-up and routing requirements  
+4. CPU, memory, storage, networking, and management interfaces  
+5. Thermal design and cooling calculations  
+6. Firmware and board-management integration  
+7. Manufacturing and assembly instructions  
+8. Electrical bring-up and validation  
+9. Performance and thermal tuning  
+10. Evidence capture and release acceptance  
+
+The existing AST2500-A30X board is an **investigation reference only**. Its components, routing, and electrical behavior must be identified from physical evidence before any design is claimed to reproduce or replace it.
+
+> **Release principle:** The project may publish a proposed architecture before physical hardware exists, but it may not label that architecture as a manufactured, tested, or verified motherboard.
+
+---
+
+## Concept artwork (AI-generated)
+
+All images below are **AI-generated engineering concept art**. They are **not** photographs, verified schematics, or confirmed board layouts.
+
+> **AI-GENERATED ENGINEERING CONCEPT — NOT A PHOTOGRAPH, VERIFIED SCHEMATIC, OR CONFIRMED JOWIPHON BOARD LAYOUT.**
+
+### Proposed motherboard layout (concept)
+
+![Motherboard concept](docs/images/motherboard-concept.jpg)
+
+*Labeled zones: Host CPU/SoC, high-bandwidth DRAM, optional accelerator PCIe, BMC, VRMs, NVMe, Ethernet, debug.*
+
+### System block diagram (concept)
+
+![System block diagram](docs/images/system-block-diagram.jpg)
+
+*Power → VRMs → Host CPU (LLVM runtime / agent orchestration), Memory, Optional accelerator, Networking, Storage, BMC, Debug.*
+
+### Power delivery & thermal path (concept)
+
+![Power & thermal concept](docs/images/power-thermal-concept.jpg)
+
+*VRMs, power planes, heatsinks, airflow, thermal interface — educational illustration only.*
+
+Additional educational concept panels from the parent investigation:
+
+| Image | Subject |
+|---|---|
+| [architecture-future-ready.png](docs/images/architecture-future-ready.png) | Future-ready architecture overview |
+| [hardware-architecture-physics.png](docs/images/hardware-architecture-physics.png) | Hardware architecture & physics |
+| [engineering-architecture-physics.png](docs/images/engineering-architecture-physics.png) | Engineering architecture & physics |
+| [future-architecture-concept.png](docs/images/future-architecture-concept.png) | Future architecture concept |
+| [architecture-physics-future-vision.png](docs/images/architecture-physics-future-vision.png) | Consolidated physics & vision |
+
+---
+
+## Repository map
+
+```text
+jowiphon-motherboard/
+├── README.md                          ← this file
+├── docs/
+│   ├── architecture/
+│   │   ├── system-block-diagram.md
+│   │   ├── power-architecture.md
+│   │   ├── signal-topology.md
+│   │   └── thermal-architecture.md
+│   ├── engineering/
+│   │   ├── component-specifications.md
+│   │   ├── pcb-stackup.md
+│   │   ├── signal-integrity.md
+│   │   └── manufacturing-instructions.md
+│   ├── firmware/
+│   │   └── management-and-boot.md
+│   ├── validation/
+│   │   ├── bringup-procedure.md
+│   │   ├── tuning-procedure.md
+│   │   └── acceptance-matrix.md
+│   ├── diagrams/                      ← reserved for future CAD/SVG exports
+│   └── images/                        ← AI concept art (this package)
+├── hardware/
+│   ├── schematics/                    ← empty until design freeze
+│   ├── pcb/                           ← empty until design freeze
+│   ├── fabrication/                   ← empty until design freeze
+│   └── bom/                           ← empty until component selection
+└── evidence/
+    ├── photos/                        ← link to parent evidence locker
+    ├── datasheets/
+    ├── measurements/
+    └── test-reports/
+```
+
+---
+
+## Evidence classification
+
+| Classification | Meaning |
+|---|---|
+| **VERIFIED** | Supported by direct measurements, manufacturer documentation, or reproducible tests |
+| **DOCUMENTED** | Supported by a reliable source but not independently measured |
+| **INFERRED** | Engineering hypothesis requiring confirmation |
+| **PROPOSED** | New design decision, not an existing hardware fact |
+| **NOT VERIFIED** | Insufficient evidence |
+| **NOT RUN** | Required test has not been performed |
+
+AI-generated motherboard illustrations are **conceptual engineering artwork**. They must never be represented as photographs, PCB layouts, or verified schematics of a physical board.
+
+---
+
+## Current status
+
+| Item | Status |
+|---|---|
+| Architecture proposal (this document set) | **PROPOSED** |
+| Component selection | **NOT VERIFIED** — requires datasheets |
+| Schematic / PCB source | **NOT RUN** |
+| Power tree with real rail values | **NOT RUN** |
+| Thermal calculations with measured loads | **NOT RUN** |
+| Fabrication / assembly | **NOT RUN** |
+| Electrical bring-up | **NOT RUN** |
+| Performance / thermal tuning | **NOT RUN** |
+
+**Overall:** DOCUMENTATION / ARCHITECTURE PROPOSAL. NOT FABRICATION-READY.
+
+---
+
+## Relation to parent investigation
+
+This package is a **forward-looking design specification** derived from the evidence-led investigation in `verbose-octo-rotary-phone`. Physical photographs of the reference AST2500-A30X board live in that repository’s evidence locker. No claim is made that the proposed architecture reproduces the reference board.
+
+---
+
+## License
+
+See parent repository license. Concept images carry the mandatory AI-generated disclaimer.
