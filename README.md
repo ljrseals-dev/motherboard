@@ -13,20 +13,34 @@
 
 Develop a documented motherboard architecture and reproducible engineering process covering:
 
-1. System architecture and component selection  
-2. Electrical power distribution and regulation  
-3. PCB stack-up and routing requirements  
-4. CPU, memory, storage, networking, and management interfaces  
-5. Thermal design and cooling calculations  
-6. Firmware and board-management integration  
-7. Manufacturing and assembly instructions  
-8. Electrical bring-up and validation  
-9. Performance and thermal tuning  
-10. Evidence capture and release acceptance  
+1. System architecture and component selection
+2. Electrical power distribution and regulation
+3. PCB stack-up and routing requirements
+4. CPU, memory, storage, networking, and management interfaces
+5. Thermal design and cooling calculations
+6. Firmware and board-management integration
+7. Manufacturing and assembly instructions
+8. Electrical bring-up and validation
+9. Performance and thermal tuning
+10. Evidence capture and release acceptance
 
 The existing AST2500-A30X board is an **investigation reference only**. Its components, routing, and electrical behavior must be identified from physical evidence before any design is claimed to reproduce or replace it.
 
 > **Release principle:** The project may publish a proposed architecture before physical hardware exists, but it may not label that architecture as a manufactured, tested, or verified motherboard.
+
+## Engineering build package
+
+The detailed work instructions and conceptual engineering diagrams are maintained separately:
+
+- [MB-01 Engineering Build Instructions](docs/engineering/MB-01-build-instructions.md) — requirements gates, component qualification, electrical design, PCB, manufacturing, safe bring-up, tuning, and evidence requirements.
+- [MB-01 Engineering Diagrams](docs/diagrams/MB-01-engineering-diagrams.md) — system block diagram, conceptual power tree, boot/management sequence, illustrative PCB stack, and thermal airflow.
+- [Component Specification Register](docs/engineering/component-specifications.md)
+- [Manufacturing Instructions](docs/engineering/manufacturing-instructions.md)
+- [Power Architecture](docs/architecture/power-architecture.md)
+- [Tuning Procedure](docs/validation/tuning-procedure.md)
+- [Release Acceptance Matrix](docs/validation/acceptance-matrix.md)
+
+All architecture diagrams are **PROPOSED**. They are not electrical schematics, pinouts, PCB layouts, or proof of an existing physical board. Actual rail values, components, trace constraints, and dimensions remain TBD until supported by datasheets and design review.
 
 ---
 
@@ -54,7 +68,7 @@ All images below are **AI-generated engineering concept art**. They are **not** 
 
 *VRMs, power planes, heatsinks, airflow, thermal interface — educational illustration only.*
 
-Additional educational concept panels from the parent investigation:
+Additional educational concept panels:
 
 | Image | Subject |
 |---|---|
@@ -69,37 +83,29 @@ Additional educational concept panels from the parent investigation:
 ## Repository map
 
 ```text
-jowiphon-motherboard/
-├── README.md                          ← this file
+motherboard/
+├── README.md
 ├── docs/
 │   ├── architecture/
-│   │   ├── system-block-diagram.md
-│   │   ├── power-architecture.md
-│   │   ├── signal-topology.md
-│   │   └── thermal-architecture.md
+│   ├── diagrams/
+│   │   └── MB-01-engineering-diagrams.md
 │   ├── engineering/
-│   │   ├── component-specifications.md
-│   │   ├── pcb-stackup.md
-│   │   ├── signal-integrity.md
-│   │   └── manufacturing-instructions.md
+│   │   └── MB-01-build-instructions.md
 │   ├── firmware/
-│   │   └── management-and-boot.md
-│   ├── validation/
-│   │   ├── bringup-procedure.md
-│   │   ├── tuning-procedure.md
-│   │   └── acceptance-matrix.md
-│   ├── diagrams/                      ← reserved for future CAD/SVG exports
-│   └── images/                        ← AI concept art (this package)
+│   ├── images/
+│   └── validation/
+├── evidence/
+│   ├── datasheets/
+│   ├── measurements/
+│   ├── photos/
+│   └── test-reports/
 ├── hardware/
-│   ├── schematics/                    ← empty until design freeze
-│   ├── pcb/                           ← empty until design freeze
-│   ├── fabrication/                   ← empty until design freeze
-│   └── bom/                           ← empty until component selection
-└── evidence/
-    ├── photos/                        ← link to parent evidence locker
-    ├── datasheets/
-    ├── measurements/
-    └── test-reports/
+│   ├── bom/
+│   ├── fabrication/
+│   ├── pcb/
+│   └── schematics/
+└── software/
+    └── agentic-os/
 ```
 
 ---
@@ -108,24 +114,23 @@ jowiphon-motherboard/
 
 | Classification | Meaning |
 |---|---|
-| **VERIFIED** | Supported by direct measurements, manufacturer documentation, or reproducible tests |
+| **VERIFIED** | Supported by direct measurements or reproducible tests |
 | **DOCUMENTED** | Supported by a reliable source but not independently measured |
 | **INFERRED** | Engineering hypothesis requiring confirmation |
 | **PROPOSED** | New design decision, not an existing hardware fact |
 | **NOT VERIFIED** | Insufficient evidence |
 | **NOT RUN** | Required test has not been performed |
+| **INSUFFICIENT_EVIDENCE** | Available evidence cannot support the requested conclusion |
 
 AI-generated motherboard illustrations are **conceptual engineering artwork**. They must never be represented as photographs, PCB layouts, or verified schematics of a physical board.
 
----
-
-## Current status
+## Current hardware status
 
 | Item | Status |
 |---|---|
-| Architecture proposal (this document set) | **PROPOSED** |
+| Architecture proposal | **PROPOSED** |
 | Component selection | **NOT VERIFIED** — requires datasheets |
-| Schematic / PCB source | **NOT RUN** |
+| Electrical schematic / PCB CAD | **NOT RUN** |
 | Power tree with real rail values | **NOT RUN** |
 | Thermal calculations with measured loads | **NOT RUN** |
 | Fabrication / assembly | **NOT RUN** |
@@ -134,30 +139,22 @@ AI-generated motherboard illustrations are **conceptual engineering artwork**. T
 
 **Overall:** DOCUMENTATION / ARCHITECTURE PROPOSAL. NOT FABRICATION-READY.
 
----
-
 ## Relation to parent investigation
 
-This package is a **forward-looking design specification** derived from the evidence-led investigation in `verbose-octo-rotary-phone`. Physical photographs of the reference AST2500-A30X board live in that repository’s evidence locker. No claim is made that the proposed architecture reproduces the reference board.
-
----
-
-
-
----
+This package is a **forward-looking design specification** derived from the evidence-led investigation in [verbose-octo-rotary-phone](https://github.com/ljrseals-dev/verbose-octo-rotary-phone). Physical reference photographs and board-identification evidence belong in that repository's evidence locker. No claim is made that the proposed architecture reproduces the AST2500-A30X.
 
 ## Software: LLVM Agentic Operating System
 
 Companion software lives under [`software/agentic-os/`](software/agentic-os/).
 
 | Layer | Language | Role |
-|-------|----------|------|
+|---|---|---|
 | Kernel ABI & boot glue | **C** | Resource ownership, capabilities, IPC stubs |
 | Agent runtime | **C++23** | Agents, arenas, channels, cooperative scheduling |
 | LLVM service | **C++23** | Compilation façade / IR cache (optional full LLVM) |
 | System agents | **C++23** | Orchestrator, compile agent examples |
 
-**Contrast:** The kernel remains a classical resource kernel. Agentic behaviour and LLVM-native execution live *above* it in the runtime. The same stack targets the Jowiphon motherboard and laptop form-factors (policy differs: throughput vs. power).
+The kernel remains a classical resource kernel. Agentic behaviour and LLVM-native execution live *above* it in the runtime. The same stack targets the Jowiphon motherboard and laptop form-factors (policy differs: throughput vs. power).
 
 Build (host development):
 
@@ -169,8 +166,8 @@ ctest --test-dir build
 ./build/jow_demo
 ```
 
-Status: **PROPOSED** reference implementation — compiles and runs in façade mode; not a production OS.
+Status: **PROPOSED** reference implementation — host façade only; not a production OS or proof of motherboard bring-up.
 
 ## License
 
-See parent repository license. Concept images carry the mandatory AI-generated disclaimer.
+See repository LICENSE. Concept images carry the mandatory AI-generated disclaimer.
