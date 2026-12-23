@@ -1,82 +1,48 @@
-# Jowiphon Agentic OS — LLVM-First Runtime
+# Jowiphon Agentic OS — LLVM-First Runtime (JOWIPHON-OS-01)
 
-**Project:** First LLVM Agentic Operating System (proposal)  
-**Hardware target:** Jowiphon motherboard (JOWIPHON-MB-01) and portable / laptop form-factors  
-**Software home:** `ljrseals-dev` ecosystem  
-**Language policy:** C++23 for agent runtime & orchestration; C for kernel ABI, boot, and low-level interfaces  
-**Status:** Architecture + reference implementation skeletons — **PROPOSED**, not production-ready
+**Status:** Functioning host-side software skeleton — **IMPLEMENTED / TESTED** where listed; physical board boot **NOT RUN**.
 
----
+## Mission
 
-## Contrast: Kernel vs. Agentic Software Stack
+Complete the motherboard software foundation as an **LLVM-native agentic computing platform**:
 
-| Layer | Role | Language | Responsibility |
-|-------|------|----------|----------------|
-| **Kernel** (host) | Resource ownership, isolation, scheduling, drivers, IPC | C (ABI + thin glue) | Physical memory, CPU time, devices, capabilities. Does *not* understand agents or LLVM IR. |
-| **Agent Runtime** | First-class agent processes, capability tokens, sandboxing | C++23 | Lifecycle, memory arenas, message channels, policy |
-| **LLVM Service** | Compilation, IR cache, JIT / AOT, optimization pipelines | C++23 (+ LLVM APIs) | Turn source / IR into executable agent images |
-| **Agents** | User / system goals (compile, search, plan, act) | C++23 or IR | Domain logic; never own raw hardware |
+- Classical kernel ABI (host simulation; Qsl public source **not found**)
+- C++23 agent runtime with cooperative multi-agent orchestration
+- Hierarchical memory (5-Senses / DualBrain concepts)
+- Host HAL mock (no invented PCIe/AST2500 registers)
+- Capability-based security gate
+- LLVM compilation service façade (optional real LLVM)
 
-**Design principle:** The kernel remains a classical resource kernel. Agentic behaviour lives *above* it. LLVM is the native currency of executable content; agents are capability-isolated execution contexts that consume and produce IR, binaries, and messages.
+## Kernel vs software (contrast)
 
-This deliberately contrasts with:
+| Layer | Language | Reality in this package |
+|-------|----------|-------------------------|
+| Kernel ABI | C | Host stubs — **not** a bootable kernel |
+| HAL | C++23 | Host mock devices only |
+| Runtime + agents | C++23 | Working multi-agent demo |
+| LLVM service | C++23 | Façade; records jobs without requiring system LLVM |
+| Intelligence | C++23 | Hierarchical memory implemented; DualBrain/5-Senses as external adapters |
 
-- A pure unikernel (everything is one address space) — we keep a real kernel boundary.
-- A classical POSIX userspace that merely *hosts* agents as ordinary processes — agents receive first-class runtime support (arenas, typed channels, IR identity).
-- An “AI OS” that replaces the kernel with a model — models run *as* agents under the runtime.
-
----
-
-## Target platforms
-
-1. **Jowiphon server / workstation board** (MB-01) — high-core CPU, large memory, optional accelerator for agent inference.
-2. **Laptop / portable** — same software stack, power-aware runtime policies, reduced accelerator assumptions.
-
-Hardware evidence and motherboard proposal live in the parent package (`docs/`, `hardware/`). This tree is the software counterpart.
-
----
-
-## Directory map
-
-```text
-software/agentic-os/
-├── README.md                 ← this file
-├── docs/
-│   └── architecture.md       ← kernel vs runtime vs LLVM service
-├── include/jowiphon/         ← public headers (C and C++23)
-├── kernel/                   ← C: syscall stubs, capability ABI, boot glue
-├── runtime/                  ← C++23: agent runtime, arenas, channels
-├── llvm_service/             ← C++23: compilation service façade
-├── agents/                   ← example system agents
-├── boot/                     ← early init sketches
-└── tests/                    ← unit / smoke tests
-```
-
----
-
-## Build sketch (host development)
+## Build & test
 
 ```bash
-# Requires: C++23 compiler (GCC 13+ / Clang 17+), C11, CMake 3.25+
-# Optional: LLVM development libraries for full llvm_service
-
 cmake -S . -B build -DCMAKE_CXX_STANDARD=23
 cmake --build build
-ctest --test-dir build
+ctest --test-dir build --output-on-failure
+./build/jow_integration   # 5 agents: orchestrator, compile, monitor, memory, diagnostic
 ```
 
-A minimal CMakeLists.txt is included; full LLVM linkage is optional so the runtime can be built without a system LLVM.
+## Provenance
 
----
+See [docs/provenance/JOS-01-repository-discovery.md](docs/provenance/JOS-01-repository-discovery.md).
 
-## Evidence / status classification
+External sources used as **design authority**, not vendored wholesale:
 
-| Component | Status |
-|-----------|--------|
-| Architecture narrative | PROPOSED |
-| C / C++23 skeletons | PROPOSED reference code |
-| Kernel ABI | PROPOSED (stubs only) |
-| Real hardware bring-up | NOT RUN |
-| LLVM integration (live) | NOT RUN — façade only |
+- https://github.com/ljrseals-dev/DualBrain
+- https://github.com/ljrseals-dev/5-Senses
+- https://github.com/ljrseals-dev/secure-llm
+- https://github.com/ljrseals-dev/dc-sdk (Zero host-kernel philosophy)
 
-AI concept images of the motherboard remain conceptual art; this software does not claim to run on a verified physical board yet.
+## Acceptance
+
+[docs/validation/acceptance-matrix.md](docs/validation/acceptance-matrix.md)
